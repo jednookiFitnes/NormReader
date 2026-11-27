@@ -20,9 +20,9 @@ if sys.platform.startswith("win"):
     except Exception:
         pass
 
-DEFAULT_NORMY_DIR = r"G:\Mój dysk\Obsidian Vaults\Praca Vault\31 - Notes - Normy"
-DEFAULT_DYREKTYWY_DIR = r"G:\Mój dysk\Obsidian Vaults\Praca Vault\32 - Notes - Dyrektywy"
-DEFAULT_PRAWO_DIR = r"G:\Mój dysk\Obsidian Vaults\Praca Vault\33 - Notes - Prawo PL"
+DEFAULT_NORMY_DIR = r"C:\Users\pswie\OneDrive\Obsidian Vaults\Praca Vault\31 - Notes - Normy"
+DEFAULT_DYREKTYWY_DIR = r"C:\Users\pswie\OneDrive\Obsidian Vaults\Praca Vault\32 - Notes - Dyrektywy"
+DEFAULT_PRAWO_DIR = r"C:\Users\pswie\OneDrive\Obsidian Vaults\Praca Vault\33 - Notes - Prawo PL"
 
 IMG_PATTERN = re.compile(r'!\[.*?\]\((.*?\.(?:png|jpg|jpeg|webp))\)|!\[\[(.*?\.(?:png|jpg|jpeg|webp))(?:\|.*?)?\]\]', re.IGNORECASE)
 SVG_PATTERN = re.compile(r'!\[.*?\]\((.*?\.(?:svg))\)|!\[\[(.*?\.(?:svg))(?:\|.*?)?\]\]', re.IGNORECASE)
