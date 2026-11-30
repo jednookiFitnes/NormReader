@@ -1,12 +1,14 @@
 {
   "metadata": {
     "description": "Katalog zatwierdzonych tagów dla skarbca Obsidian (Trinitec) do kategoryzacji norm, dyrektyw i prawa PL",
-    "total_tags": 219,
+    "total_tags": 222,
     "rule": "Używaj wyłącznie poniższych tagów. Każdy nowy tag wymaga uprzedniej zgody użytkownika."
   },
   "categories": {
     "Safety": [
       "Safety",
+      "Safety/Dokumentacja",
+      "Safety/InformacjeDotycząceUżytkowania",
       "Safety/Ingerencje/Obejście",
       "Safety/Ingerencje/Przypadkowe",
       "Safety/Ingerencje/Zamierzone",
@@ -51,6 +53,7 @@
       "Safety/RozwiązaniaKonstrukcyjneBezpieczneSameWSobie/OstreKrawędzie",
       "Safety/RozwiązaniaKonstrukcyjneBezpieczneSameWSobie/UniknięcieZmiażdżenia",
       "Safety/RozwiązaniaKonstrukcyjneBezpieczneSameWSobie/ZapewnienieWidoczności",
+      "Safety/TechniczneŚrodkiOchronne",
       "Safety/TechniczneŚrodkiOchronne/ŚrodkiNieodgradzające/Bariery",
       "Safety/TechniczneŚrodkiOchronne/ŚrodkiNieodgradzające/Kurtyny",
       "Safety/TechniczneŚrodkiOchronne/ŚrodkiNieodgradzające/Kurtyny/Odległości",
@@ -371,6 +374,8 @@
     "Normy/13849-2",
     "Normy/13855",
     "Safety",
+    "Safety/Dokumentacja",
+    "Safety/InformacjeDotycząceUżytkowania",
     "Safety/Ingerencje/Obejście",
     "Safety/Ingerencje/Przypadkowe",
     "Safety/Ingerencje/Zamierzone",
@@ -415,6 +420,7 @@
     "Safety/RozwiązaniaKonstrukcyjneBezpieczneSameWSobie/OstreKrawędzie",
     "Safety/RozwiązaniaKonstrukcyjneBezpieczneSameWSobie/UniknięcieZmiażdżenia",
     "Safety/RozwiązaniaKonstrukcyjneBezpieczneSameWSobie/ZapewnienieWidoczności",
+    "Safety/TechniczneŚrodkiOchronne",
     "Safety/TechniczneŚrodkiOchronne/ŚrodkiNieodgradzające/Bariery",
     "Safety/TechniczneŚrodkiOchronne/ŚrodkiNieodgradzające/Kurtyny",
     "Safety/TechniczneŚrodkiOchronne/ŚrodkiNieodgradzające/Kurtyny/Odległości",

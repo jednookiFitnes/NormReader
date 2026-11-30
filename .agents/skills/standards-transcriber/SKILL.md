@@ -55,7 +55,11 @@ Dla wybranej notatki punktu:
    - Zbadaj zrzut ekranu pod kątem obecności żółtego zakreślacza tekstu (np. filtr RGB markera: $R > 210, G > 210, B < 140$). Dokładnie te same fragmenty tekstu zakreślaj w transkrybowanym Markdown za pomocą składni Obsidiana: `==wyróżniony tekst==`.
    - Zidentyfikuj ewentualne odsyłacze krajowe tłumacza PKN ($^{N1)}$, $^{N6)}$) i zapytaj użytkownika o pożądany wariant formatowania przed zapisaniem notatki.
 3. Przepisz tekst w 100% dosłownie.
-4. Formatuj nagłówek punktu (np. `#### 4.1 Cele bezpieczeństwa w projektowaniu`).
+4. Formatuj nagłówek punktu zgodnie z zasadą tożsamości liczby `#` z głębokością numeracji:
+   - `# 4 Tytuł` (dla rozdziałów głównych 1-poziomowych oraz `# Annex A`)
+   - `## 4.1 Tytuł` (dla podpunktów 2-poziomowych)
+   - `### 4.1.1 Tytuł` (dla podpunktów 3-poziomowych)
+   - `#### 4.1.1.1 Tytuł` (dla podpunktów 4-poziomowych)
 5. **Formatowanie uwag:** Wszystkie uwagi występujące w tekście (`UWAGA`, `UWAGA 1`, `NOTE`) formatuj jako callout `> [!warning] Uwaga` (lub `> [!warning] Uwaga 1`, `> [!warning] NOTE`).
 6. Wykrywaj odniesienia do innych norm i twórz naturalne wikilinki w tekście:
    - np. `zgodnie z wymaganiami [[_14119 - urządzenia ryglujące|ISO 14119]]`
@@ -72,6 +76,7 @@ Dla wybranej notatki punktu:
    - Wszystkie tabele konwertuj w ścisłym potoku:
      $$\text{HTML } \langle\text{table}\rangle \longrightarrow \text{Wektorowy PDF (Edge headless)} \longrightarrow \text{Czysty SVG (Cairo)} \longrightarrow \text{Osadzenie embed w notatce}$$
 2. **Przygotowanie kodu HTML `<table>`:**
+   - **Format wejściowy dla `render_table_to_svg.py`:** Zapisuj plik `.html` jako czysty fragment (`<style>...</style><table>...</table>`) **bez** znaczników `<!DOCTYPE>`, `<html>` i `<body>`, aby kompilator mógł wstrzyknąć dynamiczne `@page { size: ...; margin: 3mm; }` i uniknąć ucięcia tabeli do 1. strony A4.
    - **Geometria i układ:** Mierz i odtwarzaj proporcjonalne szerokości (`width: %`) oraz minimalne wysokości wierszy (`height: px`) ściśle według skanu.
    - **Scalenia (`rowspan` / `colspan`):** Odwzorowuj wielopoziomowe nagłówki oraz scalone komórki części ciała i miniatur.
    - **Stylizacja nagłówka tabeli:**
@@ -133,6 +138,7 @@ W przypadku norm definiujących katalogi znaków graficznych, symboli i piktogra
    ```
 4. **Zestawienie Stop & Review w dedykowanym artefakcie:**
    - Wygeneruj artefakt markdown `review_<obiekt>.md` w katalogu artefaktów sesji z metadanymi `RequestFeedback: true`.
+   - **Obowiązkowa inspekcja końcowego SVG i omijanie cache UI:** Podglądy `*_final.png` generuj bezpośrednio z docelowych plików `.svg` z `Attachments/` i obejrzyj każdy obraz przez `read_file` przed publikacją (sama walidacja XML nie wykrywa uciętych wierszy ani błędów geometrii). Przy każdej kolejnej iteracji poprawek (`v2`, `v3`...) utwórz nowy podkatalog zasobów (`review_assets_v2/`) oraz nowy plik artefaktu (`review_<obiekt>_v2.md`), aby UI nie wyświetlał zbuforowanych starych obrazków.
    - Umieść w nim karuzelę ````carousel oraz tabelę side-by-side, odwołując się do obrazów przez pełną ścieżkę `/C:/Users/.../obraz.png` (zapobiega to błędom podglądu `preview unavailable`).
    - Podaj bezpośredni link do artefaktu w oknie czatu wraz z pytaniem weryfikacyjnym: *"Czy zatwierdzasz grafikę / tabelę SVG dla Rysunku / Tablicy X, czy wprowadzić poprawki?"*.
    - Zakaz prezentowania stanów pośrednich (np. roboczego kodu HTML, tabel roboczych)..
@@ -142,7 +148,8 @@ W przypadku norm definiujących katalogi znaków graficznych, symboli i piktogra
      `![[Rysunek X - Tytuł.svg|<Skrót Normy> - Rysunek X – Tytuł]]`
      np.: `![[Rysunek 2 - Sięganie ponad konstrukcją ochronną.svg|ISO 13857 - Rysunek 2 – Sięganie ponad konstrukcją ochronną]]`
 6. **Kategoryczny zakaz nagłówków Markdown (`# ...`) i brak duplikacji objaśnień (Zasada czystego widoku):**
-   - W notatkach rysunków **kategorycznie zabrania się dodawania nagłówków Markdown (`# ...`)** (tytuł rysunku jest zawarty bezpośrednio na karcie graficznej SVG oraz w nazwie pliku notatki; nagłówki Markdown powodują niepotrzebną duplikację przy transkluzjach `![[...]]`).
+   - W notatkach rysunków **kategorycznie zabrania się dodawania nagłówków Markdown (`# ...`)**.
+   - **Kategoryczny zakaz umieszczania podpisów i tytułów rysunków w renderze SVG:** Plik wektorowy SVG zawiera wyłącznie geometrię techniczną, etykiety i legendę; nie może zawierać tekstu tytułu/podpisu rysunku (`Figure X — ...` / `Rysunek X — ...`). Tytuł i oficjalny podpis normatywny rysunku umieszcza się wyłącznie w podpisie embedu transkluzji po znaku potoku: `![[Rysunek X.svg|<Skrót Normy> - <Numer i tytuł>]]`.
    - Jeśli objaśnienia/legenda rysunku (np. $a$, $b$, $c$, 1, 2, 3) są już zawarte wewnątrz wektora SVG na karcie graficznej, **nie przepisuj ich ponownie w treści notatki Markdown pod rysunkiem**.
    - **Format objaśnień w treści notatki (`**Objaśnienia**`)**: Gdy legenda nie mieści się na karcie wektorowej SVG i musi znaleźć się pod rysunkiem w notatce, należy ją sformatować od pogrubionego nagłówka inline `**Objaśnienia**` (zakaz nagłówków Markdown `# ...` oraz kursywy `*...*`).
    - **Korekta odwróconych barw skanów JBIG2:** W przypadku bezpośredniej ekstrakcji rycin 1-bitowych z plików PDF weryfikuj mapowanie bitów – tło rysunku musi być w 100% czysto białe (`#ffffff`), a linie czarne (`#000000`). W razie odwrócenia barw zastosuj inwersję rastra (`ImageOps.invert`).
@@ -150,10 +157,10 @@ W przypadku norm definiujących katalogi znaków graficznych, symboli i piktogra
 
 ### Krok 5: Uzupełnienie metadanych YAML
 Upewnij się, że notatka zawiera komplet pól wymaganych przez `Normy.base` oraz klasę stylów:
-- **Obowiązkowa klasa cssclasses:** Wszystkie notatki punktów, tablic i rysunków muszą posiadać `cssclasses:\n  - norma`. **Kategoryczny zakaz dodawania klasy `norma` do głównej notatki indeksowej normy (`_*.md`)!** Notatka główna/indeksowa posiada wyłącznie `cssclasses:\n  - wide`, aby nie zaburzać renderowania widoków baz `.base`.
-- **Punkt:** `norm_number`, `norm_point`, `norm_point_title`, `norm_title_PL` (lub `norm_title_ENG` dla norm angielskich), `index: ["[[_NotatkaGlowna]]"]`, `related: ["[[...]]", "[Link](URL)"]`, `tags: [...]`, `cssclasses: [norma]`.
-- **Tablica:** `norm_number`, `norm_table`, `norm_table_title`, `norm_title_PL` (lub `ENG`), `index`, `related`, `tags`, `cssclasses: [norma]`.
-- **Rysunek:** `norm_number`, `norm_drawing`, `norm_drawing_title`, `norm_title_PL` (lub `ENG`), `index`, `related`, `tags`, `cssclasses: [norma]`.
+- **Obowiązkowa klasa cssclasses:** Wszystkie notatki punktów, tablic i rysunków muszą posiadać `cssclasses:\n  - doc-norm`. **Kategoryczny zakaz dodawania klasy `doc-norm` do głównej notatki indeksowej normy (`_*.md`)!** Notatka główna/indeksowa posiada wyłącznie `cssclasses:\n  - wide`, aby nie zaburzać renderowania widoków baz `.base`.
+- **Punkt:** `norm_number`, `norm_point`, `norm_point_title`, `norm_title_PL` (lub `norm_title_ENG` dla norm angielskich), `index: ["[[_NotatkaGlowna]]"]`, `related: ["[[...]]", "[Link](URL)"]`, `tags: [...]`, `cssclasses: [doc-norm]`.
+- **Tablica:** `norm_number`, `norm_table`, `norm_table_title`, `norm_title_PL` (lub `ENG`), `index`, `related`, `tags`, `cssclasses: [doc-norm]`.
+- **Rysunek:** `norm_number`, `norm_drawing`, `norm_drawing_title`, `norm_title_PL` (lub `ENG`), `index`, `related`, `tags`, `cssclasses: [doc-norm]`.
 - **Standard parametru `related:` w YAML:** Wszystkie powiązane notatki, normy oraz linki zewnętrzne WWW (np. ISO OBP) umieszczaj wyłącznie w liście `related:`. Obowiązuje **kategoryczny zakaz tworzenia nagłówków Markdown `# 📓 Powiązane:` oraz `# 🔗 Linki:` w treści notatki**.
 
 ### Krok 6: Weryfikacja jakościowa
@@ -166,6 +173,7 @@ Upewnij się, że nie ma błędów krytycznych ani niezgodności z taksonomią t
 ### Krok 7: Higiena i czyszczenie folderu `Attachments/` (Procedura Stop & Verify)
 Po ukończeniu i zatwierdzeniu transkrypcji wszystkich punktów, tabel i rysunków w normie:
 1. Przeskanuj folder `Attachments/` pod kątem nieużywanych, osieroconych plików graficznych raster (`.png`, `.jpg`), które zostały zastąpione przez czysty tekst, tabele lub wektory `.svg`.
+   - Uwzględniaj w wyszukiwaniu referencji również notatki z podfolderów `opracowania/` i `TO DO/` w całym skarbcu, aby nie skasować obrazów nadal osadzonych w opracowaniach autorskich.
 2. **Kategoryczny zakaz automatycznego usuwania plików bez zgody:**
    - Przygotuj i przedstaw użytkownikowi w oknie czatu dokładną listę plików planowanych do usunięcia (wraz z informacją o ich rozmiarze i braku referencji w notatkach normy).
    - Zapytaj: *"Czy autoryzujesz usunięcie powyższych X nieużywanych plików z folderu Attachments?"*

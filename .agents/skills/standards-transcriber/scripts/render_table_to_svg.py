@@ -28,8 +28,8 @@ def find_edge_binary():
     return 'msedge'
 
 def get_pdf_page_count(pdf_path):
-    info_res = subprocess.run(['pdfinfo', pdf_path], capture_output=True, text=True)
-    if info_res.returncode == 0:
+    info_res = subprocess.run(['pdfinfo', pdf_path], capture_output=True, text=True, encoding='utf-8', errors='replace')
+    if info_res.returncode == 0 and info_res.stdout:
         for line in info_res.stdout.splitlines():
             if line.startswith('Pages:'):
                 return int(line.split(':')[1].strip())
@@ -97,7 +97,7 @@ def render_html_to_svg(html_path, out_svg, out_png=None, out_pdf=None, page_widt
                 f'--print-to-pdf={tmp_pdf}',
                 tmp_html
             ]
-            res_edge = subprocess.run(cmd_edge, capture_output=True, text=True)
+            res_edge = subprocess.run(cmd_edge, capture_output=True, text=True, encoding='utf-8', errors='replace')
             if not os.path.exists(tmp_pdf) or os.path.getsize(tmp_pdf) == 0:
                 print(f"[BŁĄD] Edge headless nie wygenerował pliku PDF: {res_edge.stderr}", file=sys.stderr)
                 sys.exit(1)
@@ -114,7 +114,7 @@ def render_html_to_svg(html_path, out_svg, out_png=None, out_pdf=None, page_widt
         # 2. pdftocairo: PDF -> SVG
         os.makedirs(os.path.dirname(os.path.abspath(out_svg)), exist_ok=True)
         cmd_svg = ['pdftocairo', '-svg', tmp_pdf, out_svg]
-        res_svg = subprocess.run(cmd_svg, capture_output=True, text=True)
+        res_svg = subprocess.run(cmd_svg, capture_output=True, text=True, encoding='utf-8', errors='replace')
         if res_svg.returncode != 0 or not os.path.exists(out_svg):
             print(f"[BŁĄD] pdftocairo nie zdołał wygenerować SVG: {res_svg.stderr}", file=sys.stderr)
             sys.exit(1)

@@ -138,23 +138,26 @@ def verify_note(filepath, approved_tags):
             if req not in yaml_keys:
                 issues.append(f"Rysunek wymaga pola YAML '{req}' dla widoku Normy.base")
 
-    # Check cssclasses: norma
+    # Check cssclasses: doc-norm
+    def extract_cssclasses(yml):
+        inline_m = re.search(r"cssclasses:\s*\[([^\]]*)\]", yml)
+        if inline_m:
+            return [c.strip().strip('"').strip("'") for c in inline_m.group(1).split(",") if c.strip()]
+        list_m = re.search(r"cssclasses:\r?\n(.*?)(?=\r?\n[a-zA-Z0-9_-]+:|\Z)", yml, re.DOTALL)
+        if list_m:
+            return [c.strip().lstrip("-").strip().strip('"').strip("'") for c in list_m.group(1).splitlines() if c.strip().startswith("-")]
+        return []
+
+    classes = extract_cssclasses(yaml_text)
     if not is_index:
         if "cssclasses" not in yaml_keys:
-            warnings.append("Brak właściwości 'cssclasses' w YAML (wymagane 'cssclasses: [norma]')")
-        else:
-            css_match = re.search(r"cssclasses:\r?\n(.*?)(?=\r?\n[a-zA-Z0-9_-]+:|\Z)", yaml_text, re.DOTALL)
-            if css_match:
-                classes = [c.strip().lstrip("-").strip() for c in css_match.group(1).splitlines() if c.strip()]
-                if "norma" not in classes:
-                    warnings.append("Właściwość 'cssclasses' nie zawiera klasy 'norma' (wymagane 'cssclasses: [norma]')")
+            warnings.append("Brak właściwości 'cssclasses' w YAML (wymagane 'cssclasses: [doc-norm]')")
+        elif "doc-norm" not in classes:
+            warnings.append("Właściwość 'cssclasses' nie zawiera klasy 'doc-norm' (wymagane 'cssclasses: [doc-norm]')")
     else:
-        # Główna notatka normy nie może zawierać klasy 'norma'
-        css_match = re.search(r"cssclasses:\r?\n(.*?)(?=\r?\n[a-zA-Z0-9_-]+:|\Z)", yaml_text, re.DOTALL)
-        if css_match:
-            classes = [c.strip().lstrip("-").strip() for c in css_match.group(1).splitlines() if c.strip()]
-            if "norma" in classes:
-                issues.append("BŁĄD: Główna notatka normy nie może zawierać klasy 'norma' (wymagane wyłącznie 'wide')")
+        # Główna notatka normy nie może zawierać klasy 'doc-norm' ani 'norma'
+        if "doc-norm" in classes or "norma" in classes:
+            issues.append("BŁĄD: Główna notatka normy nie może zawierać klasy 'doc-norm' (wymagane wyłącznie 'wide')")
 
     # 3. Check tags (Unicode support)
     note_tags = set()
