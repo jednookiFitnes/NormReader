@@ -20,9 +20,11 @@ if sys.platform.startswith("win"):
     except Exception:
         pass
 
-DEFAULT_NORMY_DIR = r"C:\Users\pswie\OneDrive\Obsidian Vaults\Praca Vault\31 - Notes - Normy"
-DEFAULT_DYREKTYWY_DIR = r"C:\Users\pswie\OneDrive\Obsidian Vaults\Praca Vault\32 - Notes - Dyrektywy"
-DEFAULT_PRAWO_DIR = r"C:\Users\pswie\OneDrive\Obsidian Vaults\Praca Vault\33 - Notes - Prawo PL"
+ONEDRIVE_DIR = Path(os.environ.get("OneDrive") or Path.home() / "OneDrive")
+VAULT_DIR = ONEDRIVE_DIR / "Obsidian Vaults" / "Praca Vault"
+DEFAULT_NORMY_DIR = VAULT_DIR / "31 - Notes - Normy"
+DEFAULT_DYREKTYWY_DIR = VAULT_DIR / "32 - Notes - Dyrektywy"
+DEFAULT_PRAWO_DIR = VAULT_DIR / "33 - Notes - Prawo PL"
 
 IMG_PATTERN = re.compile(r'!\[.*?\]\((.*?\.(?:png|jpg|jpeg|webp))\)|!\[\[(.*?\.(?:png|jpg|jpeg|webp))(?:\|.*?)?\]\]', re.IGNORECASE)
 SVG_PATTERN = re.compile(r'!\[.*?\]\((.*?\.(?:svg))\)|!\[\[(.*?\.(?:svg))(?:\|.*?)?\]\]', re.IGNORECASE)

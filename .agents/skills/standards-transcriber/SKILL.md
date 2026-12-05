@@ -9,6 +9,8 @@ description: >-
 
 # Standards Transcriber (Workflow Transkrypcji Norm i Aktów Prawnych)
 
+Przy doborze schematu notatki użyj [reguły metadanych](../../rules/norm-note-schema.md). Dla tabel i rysunków zastosuj [kryteria odbioru wizualnego](references/visual-review.md).
+
 ## 📌 Przegląd i zastosowanie
 
 Skill przeznaczony jest do bezbłędnej, deterministycznej transkrypcji i strukturyzacji norm zharmonizowanych (PN-EN, ISO, IEC), dyrektyw Unii Europejskiej oraz polskich ustaw w skarbcu Obsidian firmy Trinitec.

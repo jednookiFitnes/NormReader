@@ -1,9 +1,11 @@
 ﻿__pycache__/
 *.py[cod]
 *.class
-.gemini/
+.gemini/*
+!.gemini/rules/
+!.gemini/skills/
 *.log
 .env
 .DS_Store
 Thumbs.db
-AGENTS.md
+!AGENTS.md
