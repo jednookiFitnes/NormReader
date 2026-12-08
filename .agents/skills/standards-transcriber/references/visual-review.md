@@ -42,21 +42,8 @@ Convert normative tables via headless vector rendering to eliminate Pandoc GUI L
 3. **Vector Extraction & Reconstruction**:
    - **PDF Vector First**: If a vector PDF exists, extract directly via `pdftocairo -svg -f <page> -l <page> "<norm.pdf>" "<out.svg>"`.
    - **High-DPI / Clean Vector Reconstruction**: Remove scanner gray/watermarks via white-point thresholding, upscale $4\times$ (Lanczos/Bicubic with edge sharpening), and trace cleanly (VTracer) or construct via Multimodal LLM CAD-SVG (`svg_generator.py` with 3 layers: `<pattern id="hatch-45">`, white-masked foreground `<path fill="#ffffff">`, and ISO 129 dimensions/text). Never run blind bitmap auto-tracing (`potrace`/`findContours`) on uncleaned low-res screenshots with hatching and text.
-4. **Embed Caption Convention & Ban on Titles Inside SVG**:
-   - Embed all figures and tables using the strict caption format:
-     `![[Plik.svg|<Skrót Normy> - <Numer i tytuł>]]`
-     (e.g., `![[Rysunek 2 - Sięganie ponad konstrukcją ochronną.svg|ISO 13857 - Rysunek 2 – Sięganie ponad konstrukcją ochronną]]`).
-   - **NO TITLES/CAPTIONS IN SVG RENDER**: The `.svg` file must contain **only** technical geometry, internal labels, and internal legend items. Never include figure titles (`Rysunek X — ...` / `Figure X — ...`) inside the SVG canvas.
-5. **Legend & Explanations Formatting (`**Objaśnienia**`)**:
-   - **Zero Duplication**: If the legend/key ($a, b, c$, $1, 2, 3$) is already rendered inside the SVG card, **do not** repeat it in the Markdown note body.
-   - **Markdown Legend Format**: When explanations are placed in the note body beneath the SVG embed, start strictly with bold `**Objaśnienia**` (Markdown headings `# ...` and italics `*...*` are strictly forbidden):
-     ```markdown
-     ![[Rysunek X - Tytuł.svg|ISO ... - Rysunek X – Tytuł]]
-
-     **Objaśnienia**
-     - a — ...
-     - b — ...
-     ```
+4. **Kompletna treść rysunku w SVG**: Odwzoruj schemat oraz całą widoczną treść rysunku, łącznie z podpisem źródłowym, symbolami, odsyłaczami, objaśnieniami i uwagami. Zachowaj uzgodniony sposób opracowania przypisów krajowych.
+5. **Kontrola czytelności**: Porównaj oryginał z ostatecznym renderem od pierwszej etykiety po ostatni wiersz. Dopasuj obszar SVG do treści. Gdy podpis jest częścią SVG, osadź plik bez dodatkowego podpisu w Markdown.
 6. **`Stop & Review` Protocol (Original vs Final SVG Artifact Only)**:
    - Present every reconstructed figure or table to the user for approval before final linking.
    - **Dedicated Review Artifact (`review_<object>.md`)**: To prevent `preview unavailable` UI errors in Antigravity, always publish a dedicated Markdown artifact featuring a carousel and side-by-side comparison table using **full absolute file paths** (e.g., `/C:/Users/.../image.png`).

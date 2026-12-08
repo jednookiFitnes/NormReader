@@ -129,11 +129,7 @@ related:
 cssclasses:
   - doc-norm
 ---
-![[Rysunek 1 - Schemat oceny ryzyka.svg|ISO 13849-1 - Rysunek 1 – Schemat oceny ryzyka/zmniejszania ryzyka]]
-
-**Objaśnienia**
-- a — Odwołanie do ISO 12100:2010
-- b — Odwołanie do niniejszej części ISO 13849
+![[Rysunek 1 - Schemat oceny ryzyka.svg]]
 
 #Safety/OcenaRyzyka
 ```

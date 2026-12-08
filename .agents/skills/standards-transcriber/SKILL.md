@@ -146,16 +146,16 @@ W przypadku norm definiujących katalogi znaków graficznych, symboli i piktogra
    - Zakaz prezentowania stanów pośrednich (np. roboczego kodu HTML, tabel roboczych)..
 5. Po zatwierdzeniu:
    - Zapisz plik `Rysunek X - Tytuł.svg` w folderze `Attachments/` danej normy.
-   - W notatce `RYSUNEK X...md` wstaw odwołanie z podpisem:
+   - Gdy podpis źródłowy pochodzi spoza kadru, w notatce `RYSUNEK X...md` dodaj go do odwołania:
      `![[Rysunek X - Tytuł.svg|<Skrót Normy> - Rysunek X – Tytuł]]`
      np.: `![[Rysunek 2 - Sięganie ponad konstrukcją ochronną.svg|ISO 13857 - Rysunek 2 – Sięganie ponad konstrukcją ochronną]]`
 6. **Kategoryczny zakaz nagłówków Markdown (`# ...`) i brak duplikacji objaśnień (Zasada czystego widoku):**
    - W notatkach rysunków **kategorycznie zabrania się dodawania nagłówków Markdown (`# ...`)**.
-   - **Kategoryczny zakaz umieszczania podpisów i tytułów rysunków w renderze SVG:** Plik wektorowy SVG zawiera wyłącznie geometrię techniczną, etykiety i legendę; nie może zawierać tekstu tytułu/podpisu rysunku (`Figure X — ...` / `Rysunek X — ...`). Tytuł i oficjalny podpis normatywny rysunku umieszcza się wyłącznie w podpisie embedu transkluzji po znaku potoku: `![[Rysunek X.svg|<Skrót Normy> - <Numer i tytuł>]]`.
-   - Jeśli objaśnienia/legenda rysunku (np. $a$, $b$, $c$, 1, 2, 3) są już zawarte wewnątrz wektora SVG na karcie graficznej, **nie przepisuj ich ponownie w treści notatki Markdown pod rysunkiem**.
-   - **Format objaśnień w treści notatki (`**Objaśnienia**`)**: Gdy legenda nie mieści się na karcie wektorowej SVG i musi znaleźć się pod rysunkiem w notatce, należy ją sformatować od pogrubionego nagłówka inline `**Objaśnienia**` (zakaz nagłówków Markdown `# ...` oraz kursywy `*...*`).
+   - **Kompletność rysunku:** Odtwórz wewnątrz SVG całą treść rysunku z kadru źródłowego: schemat, symbole, barwy o znaczeniu technicznym, teksty, odsyłacze, klucze legendy, pełne objaśnienia, uwagi i widoczny podpis. Zachowaj ich kolejność, przyporządkowanie i brzmienie. Stosuj uzgodnienia dotyczące przypisów krajowych.
+   - Dopasuj wysokość obszaru SVG i jego tła do całej treści. W kontroli wizualnej przeczytaj każdą pozycję legendy oraz uwagę na końcowym renderze i porównaj ją z oryginałem.
+   - Podpis widoczny w SVG wyświetl w notatce jeden raz, osadzając plik jako `![[Rysunek X - Tytuł.svg]]`. Jeśli źródło podpisu jest poza kadrem, użyj podpisu embedu ustalonego z notatki źródłowej.
    - **Korekta odwróconych barw skanów JBIG2:** W przypadku bezpośredniej ekstrakcji rycin 1-bitowych z plików PDF weryfikuj mapowanie bitów – tło rysunku musi być w 100% czysto białe (`#ffffff`), a linie czarne (`#000000`). W razie odwrócenia barw zastosuj inwersję rastra (`ImageOps.invert`).
-   - Notatka rysunku zawiera wyłącznie frontmatter YAML, czyste osadzenie wektora z podpisem, ewentualne pogrubione `**Objaśnienia**` oraz tagi inline na końcu.
+   - Notatka rysunku zawiera frontmatter YAML, osadzenie kompletnego SVG i tagi inline na końcu.
 
 ### Krok 5: Uzupełnienie metadanych YAML
 Upewnij się, że notatka zawiera komplet pól wymaganych przez `Normy.base` oraz klasę stylów:

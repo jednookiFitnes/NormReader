@@ -98,6 +98,6 @@ Use [standards-transcriber](.agents/skills/standards-transcriber/SKILL.md). Pres
 
 ## 8. Pre-Completion Quality Gate Checklist
 - [ ] **$100\%$ Verbatim Text**: Original language preserved; zero paraphrasing or missing footnotes; normative notes in `> [!warning] Uwaga`.
-- [ ] **No Duplicate Headings/Titles**: Zero `# ...` headings in table/drawing notes; zero figure titles inside `.svg` renders; explanations formatted with `**Objaśnienia**`.
+- [ ] **No Duplicate Headings/Titles**: Zero `# ...` headings in table/drawing notes. Each drawing SVG reproduces the complete source figure, including visible captions, keys, explanations and notes. Display each caption once.
 - [ ] **Single-Page Table & Clean Drawing SVGs**: Table SVGs have `Pages: 1` (`pageSet: False`) with `.table-card`/`.table-title` styling; drawings have `#ffffff` background, corrected JBIG2 polarity, and pass `Stop & Review` via `review_<object>.md`.
 - [ ] **YAML & Tags**: `cssclasses: [doc-norm]` on content notes (`[wide]` on index note), quoted wikilinks in `index:` and `related:`, and $100\%$ valid tags from `tags_catalog.json`.
